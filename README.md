@@ -12,8 +12,11 @@ AI-powered **HR Help Desk Chatbot** built with a preserved **React + TypeScript 
 ├── backend/
 │   ├── main.py                      # FastAPI entry point, CORS, lifespan DB init/seed
 │   ├── config.py                    # Environment configuration (pydantic-settings)
-│   ├── requirements.txt             # Python dependencies
-│   ├── .env.example                 # Template environment variables
+│   ├── requirements.txt             # Production Python dependencies
+│   ├── requirements-dev.txt         # Development & test dependencies (pytest)
+│   ├── Procfile                     # Startup command for Railway / PaaS
+│   ├── railway.json                 # Railway build & deploy configuration
+│   ├── .env.example                 # Template backend environment variables
 │   ├── database/
 │   │   ├── db.py                    # SQLite engine, session & pragma setup
 │   │   ├── models.py                # Admin, Document, FAQ, ChatHistory, Feedback ORM models
@@ -85,8 +88,16 @@ Default `backend\.env` values:
 
 ### 3. Install Backend Dependencies
 
+Production dependencies:
+
 ```powershell
 py -m pip install -r backend\requirements.txt
+```
+
+Including test dependencies (`pytest`):
+
+```powershell
+py -m pip install -r backend\requirements-dev.txt
 ```
 
 ### 4. Start the FastAPI Backend (Database Auto-Initializes on Startup)
@@ -123,6 +134,67 @@ npm run preview
 ```powershell
 py -m pytest backend\tests\test_backend.py -v
 ```
+
+---
+
+## Deployment (Vercel Frontend + Render / Railway Backend)
+
+> **Why split deployment?** Vercel Serverless Python Functions have a **500 MB** bundle size limit and an ephemeral read-only filesystem. Installing `sentence-transformers` (PyTorch + CUDA runtime libraries), `chromadb`, and `pymupdf` expands to **~6.1 GB**, triggering `LAMBDA_SIZE_EXCEEDED`. Deploying the **React + Vite frontend on Vercel** and the **FastAPI AI backend on Render or Railway** preserves all RAG, embedding, document-processing, and SQLite/ChromaDB features cleanly.
+
+### 1. Deploy the FastAPI Backend (Render or Railway)
+
+#### Option A: Render (using `render.yaml`)
+
+1. Push your repository to GitHub/GitLab.
+2. In the **Render Dashboard**, click **New +** -> **Blueprint** (or **Web Service** with **Root Directory** set to `backend`).
+3. Confirm the build & start commands (automatically loaded from `render.yaml`):
+   - **Build Command:**
+     `pip install --upgrade pip && pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt`
+   - **Start Command:**
+     `uvicorn main:app --host 0.0.0.0 --port $PORT`
+   - **Health Check Path:** `/api/health`
+4. Set the required environment variables in Render (see table below).
+5. **Persistent storage (Required for production data):** Render's container filesystem is ephemeral across deploys/restarts. Attach a **Render Persistent Disk** (e.g. mounted at `/var/data`) and set:
+   - `DATABASE_URL=sqlite:////var/data/hr_help_desk.db`
+   - `CHROMA_PERSIST_DIR=/var/data/vector_db`
+   - `UPLOAD_DIR=/var/data/uploads`
+   - `HF_HOME=/var/data/hf_cache` *(caches downloaded `all-MiniLM-L6-v2` weights across restarts)*
+6. **Memory & Ollama notes:**
+   - `SentenceTransformer` (`all-MiniLM-L6-v2`) loads lazily on first embedding/query so `/api/health` responds quickly, but PyTorch + ChromaDB + FastAPI typically requires **>512 MB RAM** under indexing/query load (use a Render plan with >=1–2 GB RAM for reliable production operation).
+   - Render cannot reach `http://localhost:11434`. Set `OLLAMA_BASE_URL` to a remotely hosted Ollama endpoint; if unreachable, `/api/chat` still runs retrieval and returns `status: "ai_unavailable"` with retrieved policy sources.
+
+#### Option B: Railway (using `backend/railway.json` & `backend/Procfile`)
+
+1. In the **Railway Dashboard**, create a new project from your GitHub repo.
+2. Set the service **Root Directory** to `backend` (Railway automatically reads `backend/railway.json` and `backend/Procfile`).
+3. Add the required environment variables in Railway's **Variables** tab.
+4. *(Recommended)* Attach a Railway Volume (e.g. `/data`) and point `DATABASE_URL`, `CHROMA_PERSIST_DIR`, and `UPLOAD_DIR` to paths inside `/data`.
+
+#### Backend Environment Variables
+
+| Variable | Description | Example |
+| :--- | :--- | :--- |
+| `APP_ENV` | Runtime environment | `production` |
+| `JWT_SECRET_KEY` | Strong random secret (32+ chars) | *(auto-generated)* |
+| `CORS_ORIGINS` | Allowed frontend origin(s), comma-separated, no trailing slash | `https://your-app.vercel.app` |
+| `CORS_ORIGIN_REGEX` | Optional regex for Vercel preview URLs | `^https://your-app-.*\.vercel\.app$` |
+| `OLLAMA_BASE_URL` | Reachable Ollama endpoint URL | `https://your-ollama-endpoint` |
+| `OLLAMA_MODEL` | Ollama model name | `qwen3.5:4b` |
+| `EMBEDDING_MODEL` | Sentence Transformers model | `all-MiniLM-L6-v2` |
+| `DEFAULT_ADMIN_EMAIL` | Initial admin login email | `sarah.jenkins@company.com` |
+| `DEFAULT_ADMIN_PASSWORD` | Strong initial admin password | *(set securely)* |
+
+### 2. Deploy the Vite React Frontend (Vercel)
+
+`vercel.json` and `.vercelignore` are preconfigured so Vercel builds only the Vite frontend (`dist/`) and excludes `backend/`, `datasets/`, and local databases.
+
+1. In the **Vercel Dashboard**, import the repository (ensure **Root Directory** is `.` or blank, and **Framework Preset** is **Vite**, with Install Command `npm ci`, Build Command `npm run build`, Output Directory `dist`).
+   - If you previously configured the Vercel project before `vercel.json` and `.vercelignore` were committed/pushed, reset any dashboard overrides so Vercel does not scan `backend/`.
+2. Add the environment variable:
+   - `VITE_API_BASE_URL=https://your-backend-service.onrender.com` *(or your Railway URL, without a trailing slash)*
+3. Deploy the project.
+4. Copy your deployed Vercel URL (e.g. `https://hr-helpdesk-chatbot.vercel.app`), set it as `CORS_ORIGINS` on Render/Railway, and redeploy/restart the backend.
+5. Verify `https://<your-backend>/api/health` returns `{"status": "ok", ...}` and test the frontend chat & admin login.
 
 ---
 

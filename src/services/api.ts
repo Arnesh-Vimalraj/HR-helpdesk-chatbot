@@ -1,6 +1,12 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
 const TOKEN_KEY = 'hr_admin_token';
 const SESSION_KEY = 'hr_chat_session_id';
+
+if (import.meta.env.PROD && !API_BASE) {
+  console.error(
+    'VITE_API_BASE_URL is not configured. Set VITE_API_BASE_URL to your Render backend URL in Vercel Environment Variables.'
+  );
+}
 
 export function getAdminToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
@@ -74,9 +80,8 @@ async function request<T>(
   }
 
   const contentType = response.headers.get('content-type') || '';
-  const data = contentType.includes('application/json')
-    ? await response.json().catch(() => ({}))
-    : {};
+  const isJson = contentType.includes('application/json');
+  const data = isJson ? await response.json().catch(() => ({})) : {};
 
   if (!response.ok) {
     if (response.status === 401 && requireAuth) {
@@ -89,6 +94,15 @@ async function request<T>(
           ? data.detail.map((e: { msg?: string }) => e.msg).join(', ')
           : `Request failed (${response.status})`;
     throw new ApiError(detail, response.status);
+  }
+
+  if (!isJson) {
+    throw new ApiError(
+      import.meta.env.PROD && !API_BASE
+        ? 'API base URL is not configured (VITE_API_BASE_URL is missing).'
+        : 'Unexpected non-JSON response from API server. Please verify VITE_API_BASE_URL points to the FastAPI backend.',
+      response.status
+    );
   }
 
   return data as T;

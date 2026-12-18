@@ -148,5 +148,10 @@ def compute_checksum(data: bytes) -> str:
 
 
 def ensure_runtime_dirs() -> None:
+    db_url = settings.resolved_database_url
+    if db_url.startswith("sqlite:///") and db_url != "sqlite:///:memory:":
+        db_file = Path(db_url.replace("sqlite:///", "", 1))
+        if db_file.parent:
+            db_file.parent.mkdir(parents=True, exist_ok=True)
     Path(settings.resolved_upload_dir).mkdir(parents=True, exist_ok=True)
     Path(settings.resolved_chroma_dir).mkdir(parents=True, exist_ok=True)

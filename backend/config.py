@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     MAX_UPLOAD_SIZE_MB: int = 25
 
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    CORS_ORIGIN_REGEX: str = ""
 
     DEFAULT_ADMIN_USERNAME: str = "sarah.jenkins"
     DEFAULT_ADMIN_EMAIL: str = "sarah.jenkins@company.com"
@@ -39,7 +40,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> List[str]:
-        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        return [o.strip().rstrip("/") for o in self.CORS_ORIGINS.split(",") if o.strip()]
 
     @property
     def resolved_database_url(self) -> str:

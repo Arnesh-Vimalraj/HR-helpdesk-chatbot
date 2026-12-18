@@ -1,7 +1,11 @@
 node_modules/
 dist/
 .env
+.env.local
+.env.*.local
 backend/.env
+backend/.env.*
+!backend/.env.example
 backend/*.db
 backend/*.sqlite*
 backend/uploads/*
