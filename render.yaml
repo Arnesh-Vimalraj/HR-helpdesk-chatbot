@@ -1,0 +1,79 @@
+# Render Blueprint specification for HR Help Desk & AI Chatbot
+# Repository: mugeshkumarg8406-blip/HR-helpdesk-chatbot
+#
+# Notes:
+# - Persistent Disk (`disk`) requires a paid Render instance (`starter` or `standard`).
+#   If PyTorch (`sentence-transformers`) + ChromaDB exceeds 512 MB RAM on `starter`,
+#   upgrade `plan` to `standard` (2 GB RAM).
+# - To test ephemerally on `free` (without persistence across restarts), set `plan: free`
+#   and remove the `disk:` block.
+# - `sync: false` variables are entered securely in the Render Dashboard when syncing
+#   the Blueprint so no secrets or personal endpoints are committed to Git.
+
+services:
+  - type: web
+    name: hr-helpdesk-api
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: hr-helpdesk-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: APP_NAME
+        value: HR Help Desk API
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:////var/data/hr_help_desk.db
+      - key: CHROMA_PERSIST_DIR
+        value: /var/data/vector_db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "25"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "480"
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
+      - key: OLLAMA_BASE_URL
+        sync: false # Set to your self-hosted Ollama HTTPS endpoint (e.g., tunnel/reverse-proxy URL)
+      - key: OLLAMA_MODEL
+        value: qwen3.5:4b
+      - key: OLLAMA_TIMEOUT_SECONDS
+        value: "90"
+      - key: CORS_ORIGINS
+        sync: false # Set to your deployed Render frontend URL (e.g., https://hr-helpdesk-frontend.onrender.com)
+      - key: DEFAULT_ADMIN_USERNAME
+        value: sarah.jenkins
+      - key: DEFAULT_ADMIN_EMAIL
+        sync: false # Set initial admin login email in Render Dashboard
+      - key: DEFAULT_ADMIN_PASSWORD
+        sync: false # Set a strong initial admin password in Render Dashboard
+      - key: DEFAULT_ADMIN_NAME
+        value: Sarah Jenkins
+      - key: DEFAULT_ADMIN_ROLE
+        value: HR Operations Lead
+
+  - type: web
+    name: hr-helpdesk-frontend
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false # Set to your deployed Render backend URL (e.g., https://hr-helpdesk-api.onrender.com)
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
