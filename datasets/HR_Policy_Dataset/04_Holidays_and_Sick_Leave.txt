@@ -1,0 +1,41 @@
+DOCUMENT ID: HR-HOL-001
+TITLE: Holidays and Sick Leave Policy
+CATEGORY: Holidays and Sick Leave
+JURISDICTION: India
+DOCUMENT TYPE: Sample fictional-company policy
+STATUS: DEMONSTRATION DATA - NOT AN OFFICIAL OR LEGALLY VERIFIED POLICY
+VERSION: 1.0
+
+1. Purpose
+This document gives sample rules for a fictional company's holiday calendar and sick leave process.
+
+2. Company holiday calendar
+The company publishes an annual holiday calendar approved by HR and management. The calendar identifies the holidays applicable to each office location and business unit. The published company calendar, not a generic national list, is the source employees should use to confirm whether a particular date is a holiday.
+For demonstration only, the sample calendar may include Republic Day, Tamil New Year, May Day, Independence Day, Gandhi Jayanti, and selected regional or festival holidays. The actual dates and list must be reviewed and published annually. Some teams may operate on holidays according to an approved roster and applicable rules.
+
+3. Weekly holidays
+Weekly holidays are determined by the employee's approved work schedule or shift roster. Employees should consult their manager if they are assigned to work on a scheduled weekly holiday.
+
+4. Sample sick leave entitlement
+For demonstration, this fictional company provides up to 12 paid sick-leave days per calendar year to eligible full-time employees. This is a sample benefit, not a statement of the minimum legal entitlement. HR must verify the actual entitlement, accrual, carry-forward, documentation and eligibility rules applicable to the establishment and employee.
+
+5. Requesting sick leave
+Employees who are unwell should inform their manager as early as possible and submit a leave request through the approved HR system. If the employee is unable to submit the request personally, they may ask an appropriate representative to notify the manager, where permitted by company procedure.
+
+6. Medical documents and privacy
+If supporting documentation is required under the approved policy, HR should request only what is necessary and handle it confidentially. Employees should not enter diagnoses, medical reports or other sensitive health information into the general-purpose chatbot.
+
+7. Extended illness
+An employee who needs an extended absence should contact HR to understand available leave, benefit and return-to-work procedures. Any statutory entitlement must be assessed by authorised HR based on current law and the employee's circumstances.
+
+8. Holiday falling on a weekly off
+The treatment of a holiday that falls on a weekly off, including any substitute holiday or compensation, must follow the approved company calendar and applicable law. The chatbot must not assume that a substitute day is automatically granted.
+
+9. Holiday work
+If a department requires an employee to work on a listed holiday, the manager must communicate the roster and HR must confirm the applicable compensation or substitute-rest arrangement before the employee is advised.
+
+10. Chatbot response rule
+The chatbot can explain how to find the company holiday calendar and how to request sick leave. It must not confirm an employee's leave balance, approve leave, diagnose illness or promise holiday compensation. Refer individual cases to HR.
+
+11. Disclaimer
+This is fictional demonstration content. It is not an official Tamil Nadu holiday list or a legally verified leave policy. The employer must review and approve the final calendar and policy before use.

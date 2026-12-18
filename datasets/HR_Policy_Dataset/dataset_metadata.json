@@ -1,0 +1,34 @@
+{
+  "dataset_name": "Sample Indian Private Company HR Policy Dataset",
+  "version": "1.0",
+  "language": "English",
+  "jurisdiction": "India",
+  "company": "Fictional Demo Company",
+  "documents": [
+    {
+      "document_id": "HR-PAY-001",
+      "file": "01_Payroll_and_Overtime.txt",
+      "category": "Payroll and Overtime",
+      "status": "sample_fictional_policy"
+    },
+    {
+      "document_id": "HR-BEN-001",
+      "file": "02_Employee_Benefits.txt",
+      "category": "Employee Benefits",
+      "status": "sample_fictional_policy"
+    },
+    {
+      "document_id": "HR-WH-001",
+      "file": "03_Working_Hours_and_Attendance.txt",
+      "category": "Working Hours and Attendance",
+      "status": "sample_fictional_policy"
+    },
+    {
+      "document_id": "HR-HOL-001",
+      "file": "04_Holidays_and_Sick_Leave.txt",
+      "category": "Holidays and Sick Leave",
+      "status": "sample_fictional_policy"
+    }
+  ],
+  "important_note": "All company-specific values are illustrative demo data, not verified legal requirements or an actual employer's policies. Review against current applicable central/state law and obtain employer approval before real use."
+}

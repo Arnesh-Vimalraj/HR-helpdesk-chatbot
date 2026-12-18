@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+backend/.env
+backend/*.db
+backend/*.sqlite*
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/vector_db/*
+!backend/vector_db/.gitkeep
+backend/__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/

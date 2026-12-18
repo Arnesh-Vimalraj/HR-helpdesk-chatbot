@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Center — HR Help Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE1FF',
+        'on-secondary-container': '#00174B',
+        'accent': '#38BDF8',
+        'on-accent': '#001E2C',
+        'accent-container': '#E3F3FF',
+        'on-accent-container': '#00354A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-primary/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Staff Sidebar -->
+    <aside id="staff-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-primary text-on-primary min-h-[1024px] flex flex-col justify-between shrink-0 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between">
+          <a href="../staff-home/StaffHome.html" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-secondary flex items-center justify-center text-on-secondary shrink-0">
+              <span class="material-symbols-outlined text-[20px]">support_agent</span>
+            </div>
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary block">HR Help Desk</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-accent block">Employee Portal</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-on-primary hover:bg-secondary/30">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Staff Navigation" class="flex flex-col gap-1">
+          <a href="../staff-home/StaffHome.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../ai-chatbot/AiChatbot.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+            <span data-design-text-token="label-lg">AI Assistant</span>
+          </a>
+          <a href="../hr-info-categories/HrInformationCenter.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">folder_shared</span>
+            <span data-design-text-token="label-lg">HR Information</span>
+          </a>
+          <a href="../leave-policies/LeavePolicies.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">event_available</span>
+            <span data-design-text-token="label-lg">Leave Policies</span>
+          </a>
+          <a href="../complaint-support/EmployeeGrievanceSupport.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">gavel</span>
+            <span data-design-text-token="label-lg">Complaint Support</span>
+          </a>
+          <a href="../working-hours-holidays/WorkingHoursAndHolidays.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+            <span data-design-text-token="label-lg">Working Hours &amp; Holidays</span>
+          </a>
+          <a href="../employee-benefits/EmployeeBenefits.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+            <span data-design-text-token="label-lg">Employee Benefits</span>
+          </a>
+          <a href="../staff-faq/FaqCenter.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">quiz</span>
+            <span data-design-text-token="label-lg">FAQs</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-on-primary/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary truncate">Alex Rivera</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary/70 truncate">Product Engineering</p>
+          </div>
+        </div>
+        <a href="../admin-login/AdminLogin.html" class="flex items-center justify-between px-3 py-2 rounded bg-on-primary/10 hover:bg-on-primary/20 text-on-primary font-label text-label-md transition-colors">
+          <span data-design-text-token="label-md">Switch to Admin Portal</span>
+          <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline-subtle px-6 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-outline-subtle text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Frequently Asked Questions</h1>
+        </div>
+        <a href="../ai-chatbot/AiChatbot.html" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-lg">Ask Chatbot</span>
+        </a>
+      </header>
+
+      <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
+        <!-- Search & Category Filters -->
+        <section class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Search HR FAQs</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Find quick answers or filter by policy category.</p>
+            </div>
+            <div class="w-full md:w-80 relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-text-secondary pointer-events-none flex items-center">
+                <span class="material-symbols-outlined text-[20px]">search</span>
+              </span>
+              <input id="faq-search" type="search" oninput="filterFaqs()" placeholder="Search questions..." class="w-full rounded border border-outline bg-background pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-text-secondary focus:border-secondary focus:outline-none focus:ring-2 focus:ring-accent">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setFaqCategory(&#39;all&#39;, this)" class="faq-filter-btn px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-md">All</button>
+            <button type="button" onclick="setFaqCategory(&#39;leave&#39;, this)" class="faq-filter-btn px-3.5 py-1.5 rounded-full bg-surface-subtle text-on-surface hover:bg-secondary-container font-label text-label-md">Leave</button>
+            <button type="button" onclick="setFaqCategory(&#39;hours&#39;, this)" class="faq-filter-btn px-3.5 py-1.5 rounded-full bg-surface-subtle text-on-surface hover:bg-secondary-container font-label text-label-md">Working Hours</button>
+            <button type="button" onclick="setFaqCategory(&#39;benefits&#39;, this)" class="faq-filter-btn px-3.5 py-1.5 rounded-full bg-surface-subtle text-on-surface hover:bg-secondary-container font-label text-label-md">Benefits</button>
+            <button type="button" onclick="setFaqCategory(&#39;onboarding&#39;, this)" class="faq-filter-btn px-3.5 py-1.5 rounded-full bg-surface-subtle text-on-surface hover:bg-secondary-container font-label text-label-md">Onboarding</button>
+          </div>
+        </section>
+
+        <!-- Accordion List -->
+        <section id="faq-list" class="flex flex-col gap-3">
+          <details data-cat="leave" class="faq-item group bg-surface border border-outline-subtle rounded-md shadow-sm" open>
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none">
+              <div class="flex items-center gap-3">
+                <span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-md">Popular</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How many annual leave days do employees receive?</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <div class="px-5 pb-4 pt-2 border-t border-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Full-time employees receive 20 days of Annual Leave per year, accrued monthly, plus 12 Casual Leave days and 10 Sick Leave days.</p>
+            </div>
+          </details>
+
+          <details data-cat="hours" class="faq-item group bg-surface border border-outline-subtle rounded-md shadow-sm">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">What are the core collaboration hours for hybrid teams?</span>
+              <span class="material-symbols-outlined text-[20px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <div class="px-5 pb-4 pt-2 border-t border-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Core collaboration hours are 10:00 AM to 4:00 PM Monday through Friday, during which all team members should be reachable for meetings.</p>
+            </div>
+          </details>
+
+          <details data-cat="benefits" class="faq-item group bg-surface border border-outline-subtle rounded-md shadow-sm">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How do I claim my annual $1,200 learning &amp; training stipend?</span>
+              <span class="material-symbols-outlined text-[20px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <div class="px-5 pb-4 pt-2 border-t border-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Get manager approval for the course or certification, then upload the invoice in the Benefits Portal before the 25th of the month.</p>
+            </div>
+          </details>
+
+          <details data-cat="onboarding" class="faq-item group bg-surface border border-outline-subtle rounded-md shadow-sm">
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Where do new hires pick up their office ID badge and laptop?</span>
+              <span class="material-symbols-outlined text-[20px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+            </summary>
+            <div class="px-5 pb-4 pt-2 border-t border-outline-subtle">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Visit Building A Reception at 9:00 AM on your first day for badge issuance, followed by IT onboarding in Suite 210.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- Ask Chatbot CTA -->
+        <section class="bg-primary text-on-primary rounded-md p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg">Still have a question?</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/80">Ask our AI Virtual Assistant for instant answers grounded in company HR documents.</p>
+          </div>
+          <a href="../ai-chatbot/AiChatbot.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-accent hover:text-on-accent transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+            <span data-design-text-token="label-lg">Ask Chatbot</span>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    let activeCat = 'all';
+    function toggleMobileNav(open) {
+      document.getElementById('staff-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+    function setFaqCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.faq-filter-btn').forEach(b => {
+        b.classList.remove('bg-secondary', 'text-on-secondary');
+        b.classList.add('bg-surface-subtle', 'text-on-surface');
+      });
+      btn.classList.add('bg-secondary', 'text-on-secondary');
+      btn.classList.remove('bg-surface-subtle', 'text-on-surface');
+      filterFaqs();
+    }
+    function filterFaqs() {
+      const q = document.getElementById('faq-search').value.trim().toLowerCase();
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
+        const matchText = item.textContent.toLowerCase().includes(q);
+        item.classList.toggle('hidden', !(matchCat && matchText));
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage FAQs — HR Help Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE1FF',
+        'on-secondary-container': '#00174B',
+        'accent': '#38BDF8',
+        'on-accent': '#001E2C',
+        'accent-container': '#E3F3FF',
+        'on-accent-container': '#00354A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-primary/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Admin Sidebar -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-primary text-on-primary min-h-[1024px] flex flex-col justify-between shrink-0 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-secondary flex items-center justify-center text-on-secondary shrink-0">
+              <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+            </div>
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary block">HR Help Desk</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-accent block">Admin Console</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-on-primary hover:bg-secondary/30">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin Navigation" class="flex flex-col gap-1">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../document-management/DocumentManagement.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span data-design-text-token="label-lg">Documents</span>
+          </a>
+          <a href="../faq-management/FaqManagement.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">quiz</span>
+            <span data-design-text-token="label-lg">FAQ Management</span>
+          </a>
+          <a href="../chatbot-analytics/ChatbotAnalytics.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">analytics</span>
+            <span data-design-text-token="label-lg">Chatbot Analytics</span>
+          </a>
+          <a href="../admin-settings/AdminSettings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+          <a href="../admin-login/AdminLogin.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-error/30 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+            <span data-design-text-token="label-lg">Logout</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-on-primary/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-md shrink-0">SJ</div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary truncate">Sarah Jenkins</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary/70 truncate">HR Operations Lead</p>
+          </div>
+        </div>
+        <a href="../staff-home/StaffHome.html" class="flex items-center justify-between px-3 py-2 rounded bg-on-primary/10 hover:bg-on-primary/20 text-on-primary font-label text-label-md transition-colors">
+          <span data-design-text-token="label-md">Switch to Staff View</span>
+          <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline-subtle px-6 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-outline-subtle text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Manage FAQs</h1>
+        </div>
+        <a href="../add-edit-faq/AddEditFaq.html" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add FAQ</span>
+        </a>
+      </header>
+
+      <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
+        <!-- Search & Filter -->
+        <section class="bg-surface border border-outline-subtle rounded-md p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="w-full sm:w-96 relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3 text-text-secondary pointer-events-none flex items-center">
+              <span class="material-symbols-outlined text-[20px]">search</span>
+            </span>
+            <input id="faq-mgr-search" type="search" oninput="filterFaqRows(this.value)" placeholder="Search FAQ questions or answers..." class="w-full rounded border border-outline bg-background pl-10 pr-3.5 py-2 text-body-md text-on-surface focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary tabular-nums">Showing 4 published FAQs</span>
+        </section>
+
+        <!-- FAQ Table -->
+        <section class="bg-surface border border-outline-subtle rounded-md shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline-subtle">
+                <tr>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-subtle">Question</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-subtle">Answer Summary</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-subtle">Category</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-subtle">Created Date</th>
+                  <th class="px-5 py-3.5 font-label text-label-md text-on-surface-subtle text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                <tr class="faq-mgr-row hover:bg-background transition-colors">
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface font-medium">How many annual leave days do employees receive?</td>
+                  <td class="px-5 py-4 font-body text-body-sm text-text-secondary max-w-xs truncate">Full-time employees receive 20 days of Annual Leave per year...</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Leave Policies</span></td>
+                  <td class="px-5 py-4 font-body text-body-sm text-text-secondary tabular-nums">Dec 08, 2026</td>
+                  <td class="px-5 py-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../add-edit-faq/AddEditFaq.html" aria-label="Edit FAQ" class="p-1.5 rounded hover:bg-surface-subtle text-text-secondary hover:text-secondary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="this.closest(&#39;tr&#39;).remove()" aria-label="Delete FAQ" class="p-1.5 rounded hover:bg-error-container text-text-secondary hover:text-on-error-container"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="faq-mgr-row hover:bg-background transition-colors">
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface font-medium">What are the core collaboration hours?</td>
+                  <td class="px-5 py-4 font-body text-body-sm text-text-secondary max-w-xs truncate">Core hours are 10:00 AM to 4:00 PM Monday through Friday...</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Working Hours</span></td>
+                  <td class="px-5 py-4 font-body text-body-sm text-text-secondary tabular-nums">Dec 03, 2026</td>
+                  <td class="px-5 py-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../add-edit-faq/AddEditFaq.html" aria-label="Edit FAQ" class="p-1.5 rounded hover:bg-surface-subtle text-text-secondary hover:text-secondary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="this.closest(&#39;tr&#39;).remove()" aria-label="Delete FAQ" class="p-1.5 rounded hover:bg-error-container text-text-secondary hover:text-on-error-container"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="faq-mgr-row hover:bg-background transition-colors">
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface font-medium">How do I claim my annual learning stipend?</td>
+                  <td class="px-5 py-4 font-body text-body-sm text-text-secondary max-w-xs truncate">Get manager approval and upload the invoice before the 25th...</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Employee Benefits</span></td>
+                  <td class="px-5 py-4 font-body text-body-sm text-text-secondary tabular-nums">Nov 24, 2026</td>
+                  <td class="px-5 py-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../add-edit-faq/AddEditFaq.html" aria-label="Edit FAQ" class="p-1.5 rounded hover:bg-surface-subtle text-text-secondary hover:text-secondary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="this.closest(&#39;tr&#39;).remove()" aria-label="Delete FAQ" class="p-1.5 rounded hover:bg-error-container text-text-secondary hover:text-on-error-container"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="faq-mgr-row hover:bg-background transition-colors">
+                  <td class="px-5 py-4 font-body text-body-md text-on-surface font-medium">Where do new hires pick up their ID badge?</td>
+                  <td class="px-5 py-4 font-body text-body-sm text-text-secondary max-w-xs truncate">Visit Building A Reception at 9:00 AM on your first day...</td>
+                  <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-md">Joining Procedures</span></td>
+                  <td class="px-5 py-4 font-body text-body-sm text-text-secondary tabular-nums">Nov 15, 2026</td>
+                  <td class="px-5 py-4 text-right">
+                    <div class="inline-flex items-center gap-1">
+                      <a href="../add-edit-faq/AddEditFaq.html" aria-label="Edit FAQ" class="p-1.5 rounded hover:bg-surface-subtle text-text-secondary hover:text-secondary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                      <button type="button" onclick="this.closest(&#39;tr&#39;).remove()" aria-label="Delete FAQ" class="p-1.5 rounded hover:bg-error-container text-text-secondary hover:text-on-error-container"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    function toggleMobileNav(open) {
+      document.getElementById('admin-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+    function filterFaqRows(q) {
+      const term = q.trim().toLowerCase();
+      document.querySelectorAll('.faq-mgr-row').forEach(r => {
+        r.classList.toggle('hidden', !r.textContent.toLowerCase().includes(term));
+      });
+    }
+  </script>
+
+
+</body></html>

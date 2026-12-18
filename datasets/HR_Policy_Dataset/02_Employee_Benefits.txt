@@ -1,0 +1,37 @@
+DOCUMENT ID: HR-BEN-001
+TITLE: Employee Benefits Policy
+CATEGORY: Employee Benefits
+JURISDICTION: India
+DOCUMENT TYPE: Sample fictional-company policy
+STATUS: DEMONSTRATION DATA - NOT AN OFFICIAL OR LEGALLY VERIFIED POLICY
+VERSION: 1.0
+
+1. Purpose
+This document describes example employee benefits that a fictional Indian private company may offer. Actual benefits depend on the employee's appointment terms, eligibility and applicable law.
+
+2. Statutory benefits
+The company will assess and provide statutory benefits such as Employees' Provident Fund (EPF), Employees' State Insurance (ESI), gratuity, maternity benefits and other applicable entitlements when the relevant legal coverage and eligibility conditions are met. Coverage, wage limits, contribution rates, exclusions and procedures must be checked against current official rules. The chatbot must not assume that every employee is eligible for every scheme.
+
+3. Health and medical support
+The sample company may provide group medical insurance to eligible employees. Coverage, dependants, waiting periods, exclusions, claim limits and renewal dates are governed by the insurer's policy document. Employees should contact HR or the insurer for claim-specific information.
+
+4. Leave and wellbeing
+Employees may access leave and wellbeing provisions described in the approved leave policy. A manager may discuss reasonable workplace support with HR. The chatbot must not request diagnosis details or sensitive medical records.
+
+5. Learning and development
+Subject to manager approval and budget availability, employees may request job-related training, certification or learning resources. A request should include the course name, purpose, expected cost and schedule. Approval must be obtained before making a purchase.
+
+6. Travel and expense reimbursement
+Business expenses may be reimbursed when they are necessary for approved work, supported by valid receipts and submitted within the company's stated claim period. Personal expenses are not reimbursable unless expressly approved under a written policy.
+
+7. Equipment and work support
+Where required for a role, the company may issue a laptop, access card, phone or other equipment. Employees must protect company property, follow information-security rules and report loss or damage promptly.
+
+8. Benefit questions and changes
+Benefit availability may change due to policy updates, insurer terms or changes in law. Employees should check the latest approved policy or contact HR. The chatbot must show the document version and must not invent benefit amounts, insurer names or eligibility decisions.
+
+9. Chatbot response rule
+The chatbot can describe benefit categories and the process in this document. It cannot confirm an individual's EPF/ESI enrolment, insurance claim status, medical eligibility or personal benefit balance. Refer individual cases to authorised HR.
+
+10. Disclaimer
+This is fictional demonstration content. It is not a statement of actual company benefits or a substitute for current Indian legal advice.

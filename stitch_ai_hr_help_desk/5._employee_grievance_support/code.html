@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Grievance Support — HR Help Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE1FF',
+        'on-secondary-container': '#00174B',
+        'accent': '#38BDF8',
+        'on-accent': '#001E2C',
+        'accent-container': '#E3F3FF',
+        'on-accent-container': '#00354A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-primary/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Staff Sidebar -->
+    <aside id="staff-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-primary text-on-primary min-h-[1024px] flex flex-col justify-between shrink-0 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between">
+          <a href="../staff-home/StaffHome.html" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-secondary flex items-center justify-center text-on-secondary shrink-0">
+              <span class="material-symbols-outlined text-[20px]">support_agent</span>
+            </div>
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary block">HR Help Desk</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-accent block">Employee Portal</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-on-primary hover:bg-secondary/30">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Staff Navigation" class="flex flex-col gap-1">
+          <a href="../staff-home/StaffHome.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../ai-chatbot/AiChatbot.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+            <span data-design-text-token="label-lg">AI Assistant</span>
+          </a>
+          <a href="../hr-info-categories/HrInformationCenter.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">folder_shared</span>
+            <span data-design-text-token="label-lg">HR Information</span>
+          </a>
+          <a href="../leave-policies/LeavePolicies.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">event_available</span>
+            <span data-design-text-token="label-lg">Leave Policies</span>
+          </a>
+          <a href="../complaint-support/EmployeeGrievanceSupport.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">gavel</span>
+            <span data-design-text-token="label-lg">Complaint Support</span>
+          </a>
+          <a href="../working-hours-holidays/WorkingHoursAndHolidays.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+            <span data-design-text-token="label-lg">Working Hours &amp; Holidays</span>
+          </a>
+          <a href="../employee-benefits/EmployeeBenefits.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+            <span data-design-text-token="label-lg">Employee Benefits</span>
+          </a>
+          <a href="../staff-faq/FaqCenter.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">quiz</span>
+            <span data-design-text-token="label-lg">FAQs</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-on-primary/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary truncate">Alex Rivera</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary/70 truncate">Product Engineering</p>
+          </div>
+        </div>
+        <a href="../admin-login/AdminLogin.html" class="flex items-center justify-between px-3 py-2 rounded bg-on-primary/10 hover:bg-on-primary/20 text-on-primary font-label text-label-md transition-colors">
+          <span data-design-text-token="label-md">Switch to Admin Portal</span>
+          <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline-subtle px-6 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-outline-subtle text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Employee Grievance Support</h1>
+        </div>
+        <a href="mailto:hr-grievance@company.com" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+          <span data-design-text-token="label-lg">Contact HR</span>
+        </a>
+      </header>
+
+      <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col gap-8">
+        <!-- Procedure Explanation & Confidentiality Banner -->
+        <section class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1.5 max-w-2xl">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Employee Grievance Support</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+                Every employee has the right to a safe, respectful, and fair workplace. Follow the official reporting guidelines below to raise a concern or request confidential HR mediation.
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-primary-container text-on-primary-container shrink-0">
+              <span class="material-symbols-outlined text-[18px]">lock</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Strictly Confidential Process</span>
+            </div>
+          </div>
+          <div class="p-4 rounded bg-surface-subtle border border-outline-subtle flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-secondary mt-0.5">shield</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-subtle">
+              <strong>Confidentiality &amp; Privacy Notice:</strong> To protect your privacy, sensitive complaint details are never collected through public web forms. Please contact an HR Business Partner directly via encrypted email or the confidential hotline below.
+            </p>
+          </div>
+        </section>
+
+        <!-- Complaint Categories -->
+        <section class="flex flex-col gap-4">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Complaint Categories</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <article class="bg-surface border border-outline-subtle rounded-md p-5 shadow-sm flex flex-col gap-2">
+              <span class="material-symbols-outlined text-[22px] text-secondary">diversity_3</span>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Workplace Conduct</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Harassment, discrimination, bullying, or code of conduct violations.</p>
+            </article>
+            <article class="bg-surface border border-outline-subtle rounded-md p-5 shadow-sm flex flex-col gap-2">
+              <span class="material-symbols-outlined text-[22px] text-secondary">payments</span>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Payroll &amp; Benefits</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Salary discrepancies, overtime disputes, or benefit claim rejections.</p>
+            </article>
+            <article class="bg-surface border border-outline-subtle rounded-md p-5 shadow-sm flex flex-col gap-2">
+              <span class="material-symbols-outlined text-[22px] text-secondary">health_and_safety</span>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Health &amp; Safety</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Unsafe office conditions, ergonomics, or facility security concerns.</p>
+            </article>
+            <article class="bg-surface border border-outline-subtle rounded-md p-5 shadow-sm flex flex-col gap-2">
+              <span class="material-symbols-outlined text-[22px] text-secondary">balance</span>
+              <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Managerial Fairness</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Performance review appeals, role clarity, or unfair task allocation.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Reporting Steps & Escalation Process -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Reporting Steps</h3>
+            <ol class="flex flex-col gap-4">
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary font-label text-label-md flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Document the Incident</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Note dates, times, individuals involved, and any supporting messages.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary font-label text-label-md flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Reach Out to HR</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Email <span class="text-secondary">hr-grievance@company.com</span> or call the Ethics Hotline to schedule a private intake.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary font-label text-label-md flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Investigation &amp; Resolution</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">HR acknowledges receipt within 24 hours and concludes reviews within 10 business days.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Escalation Process &amp; HR Contacts</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+                If a concern involves your immediate supervisor or remains unresolved after 10 business days, escalate directly to the Chief People Officer or Ethics Committee.
+              </p>
+              <div class="flex flex-col gap-2.5 p-4 rounded bg-background border border-outline-subtle">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Dedicated Grievance Email</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">hr-grievance@company.com</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">24/7 Confidential Hotline</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">+1 (555) 234-8999</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">HR Ombudsperson Office</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Building A, Suite 405</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="mailto:hr-grievance@company.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]">mail</span>
+                <span data-design-text-token="label-lg">Contact HR</span>
+              </a>
+              <a href="../ai-chatbot/AiChatbot.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-surface-subtle transition-colors">
+                <span data-design-text-token="label-lg">Ask AI About Policy</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grievance FAQs -->
+        <section class="flex flex-col gap-4">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Grievance &amp; Confidentiality FAQs</h3>
+          <div class="flex flex-col gap-3">
+            <details class="group bg-surface border border-outline-subtle rounded-md shadow-sm">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Is my identity protected when I raise a complaint?</span>
+                <span class="material-symbols-outlined text-[20px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-2 border-t border-outline-subtle">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Yes. All reports are handled on a strict need-to-know basis, and our zero-retaliation policy protects employees who raise concerns in good faith.</p>
+              </div>
+            </details>
+            <details class="group bg-surface border border-outline-subtle rounded-md shadow-sm">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How long does an HR investigation typically take?</span>
+                <span class="material-symbols-outlined text-[20px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-2 border-t border-outline-subtle">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Initial acknowledgment is sent within 24 hours, and formal reviews are typically completed within 7 to 10 business days.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    function toggleMobileNav(open) {
+      document.getElementById('staff-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — HR Help Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE1FF',
+        'on-secondary-container': '#00174B',
+        'accent': '#38BDF8',
+        'on-accent': '#001E2C',
+        'accent-container': '#E3F3FF',
+        'on-accent-container': '#00354A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Subtle Header -->
+    <header class="max-w-6xl w-full mx-auto flex items-center justify-between">
+      <a href="../staff-home/StaffHome.html" class="inline-flex items-center gap-2 text-text-secondary hover:text-secondary font-label text-label-lg transition-colors">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Employee Portal</span>
+      </a>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Enterprise HR Console</span>
+    </header>
+
+    <!-- Centered Login Card -->
+    <main class="flex-1 flex items-center justify-center py-10">
+      <section class="w-full max-w-md bg-surface border border-outline-subtle rounded-lg p-8 shadow-sm flex flex-col gap-6">
+        <!-- Brand Logo -->
+        <div class="flex flex-col items-center text-center gap-3">
+          <div class="w-12 h-12 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[26px]">admin_panel_settings</span>
+          </div>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">HR Help Desk Admin</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-1">Sign in to manage HR documents, FAQs, and chatbot analytics.</p>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form onsubmit="handleAdminLogin(event)" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Work Email</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-text-secondary pointer-events-none flex items-center">
+                <span class="material-symbols-outlined text-[20px]">mail</span>
+              </span>
+              <input id="admin-email" type="email" value="sarah.jenkins@company.com" required placeholder="admin@company.com" class="w-full rounded border border-outline bg-surface pl-10 pr-3.5 py-2.5 text-body-md text-on-surface placeholder:text-text-secondary focus:border-secondary focus:outline-none focus:ring-2 focus:ring-accent">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-3 text-text-secondary pointer-events-none flex items-center">
+                <span class="material-symbols-outlined text-[20px]">lock</span>
+              </span>
+              <input id="admin-password" type="password" value="••••••••••••" required placeholder="Enter your password" class="w-full rounded border border-outline bg-surface pl-10 pr-10 py-2.5 text-body-md text-on-surface placeholder:text-text-secondary focus:border-secondary focus:outline-none focus:ring-2 focus:ring-accent">
+              <button type="button" onclick="togglePasswordVisibility()" aria-label="Show or hide password" class="absolute right-3 text-text-secondary hover:text-on-surface flex items-center">
+                <span id="pwd-eye" class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="rounded border-outline text-secondary focus:ring-accent">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Remember me</span>
+            </label>
+            <button type="button" onclick="showForgotNotice()" class="font-label text-label-md text-secondary hover:underline">Forgot password?</button>
+          </div>
+
+          <div id="forgot-notice" class="hidden p-3 rounded bg-accent-container text-on-accent-container text-body-sm">
+            Password reset instructions have been sent to your HR administrator email (prototype notice).
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors shadow-sm">
+            <span data-design-text-token="label-lg">Sign In to Admin Console</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="text-center text-text-secondary">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 HR Help Desk · Secure Administrator Access</p>
+    </footer>
+  </div>
+
+  <script>
+    function togglePasswordVisibility() {
+      const pwd = document.getElementById('admin-password');
+      const eye = document.getElementById('pwd-eye');
+      const isHidden = pwd.type === 'password';
+      pwd.type = isHidden ? 'text' : 'password';
+      eye.textContent = isHidden ? 'visibility_off' : 'visibility';
+    }
+    function showForgotNotice() {
+      document.getElementById('forgot-notice').classList.remove('hidden');
+    }
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      window.location.href = '../admin-dashboard/AdminDashboard.html';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leave Policies — HR Help Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#172554',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#071747',
+        'secondary': '#2563EB',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE1FF',
+        'on-secondary-container': '#00174B',
+        'accent': '#38BDF8',
+        'on-accent': '#001E2C',
+        'accent-container': '#E3F3FF',
+        'on-accent-container': '#00354A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#334155',
+        'text-secondary': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-primary/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Staff Sidebar -->
+    <aside id="staff-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-primary text-on-primary min-h-[1024px] flex flex-col justify-between shrink-0 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <div class="flex items-center justify-between">
+          <a href="../staff-home/StaffHome.html" class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded bg-secondary flex items-center justify-center text-on-secondary shrink-0">
+              <span class="material-symbols-outlined text-[20px]">support_agent</span>
+            </div>
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary block">HR Help Desk</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-accent block">Employee Portal</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-on-primary hover:bg-secondary/30">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Staff Navigation" class="flex flex-col gap-1">
+          <a href="../staff-home/StaffHome.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">home</span>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../ai-chatbot/AiChatbot.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+            <span data-design-text-token="label-lg">AI Assistant</span>
+          </a>
+          <a href="../hr-info-categories/HrInformationCenter.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">folder_shared</span>
+            <span data-design-text-token="label-lg">HR Information</span>
+          </a>
+          <a href="../leave-policies/LeavePolicies.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">event_available</span>
+            <span data-design-text-token="label-lg">Leave Policies</span>
+          </a>
+          <a href="../complaint-support/EmployeeGrievanceSupport.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">gavel</span>
+            <span data-design-text-token="label-lg">Complaint Support</span>
+          </a>
+          <a href="../working-hours-holidays/WorkingHoursAndHolidays.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+            <span data-design-text-token="label-lg">Working Hours &amp; Holidays</span>
+          </a>
+          <a href="../employee-benefits/EmployeeBenefits.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+            <span data-design-text-token="label-lg">Employee Benefits</span>
+          </a>
+          <a href="../staff-faq/FaqCenter.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-on-primary/85 hover:bg-secondary/25 hover:text-on-primary font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]">quiz</span>
+            <span data-design-text-token="label-lg">FAQs</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-5 border-t border-on-primary/15 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary truncate">Alex Rivera</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary/70 truncate">Product Engineering</p>
+          </div>
+        </div>
+        <a href="../admin-login/AdminLogin.html" class="flex items-center justify-between px-3 py-2 rounded bg-on-primary/10 hover:bg-on-primary/20 text-on-primary font-label text-label-md transition-colors">
+          <span data-design-text-token="label-md">Switch to Admin Portal</span>
+          <span class="material-symbols-outlined text-[16px]">admin_panel_settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline-subtle px-6 py-4 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-outline-subtle text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Leave Policies</h1>
+        </div>
+        <a href="../ai-chatbot/AiChatbot.html" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-lg">Ask AI Assistant</span>
+        </a>
+      </header>
+
+      <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col gap-8">
+        <!-- Overview Banner -->
+        <section class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container w-fit">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Sample Company Policy Information · FY 2026</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Leave Policies</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Overview of paid time off entitlements, eligibility rules, and approval workflows for full-time and probationary staff.
+            </p>
+          </div>
+          <a href="../ai-chatbot/AiChatbot.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary transition-colors shrink-0">
+            <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+            <span data-design-text-token="label-lg">Ask AI Assistant</span>
+          </a>
+        </section>
+
+        <!-- 4 Leave Type Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col gap-3 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Casual Leave</h3>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-secondary tabular-nums">12 Days / Calendar Year</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">weekend</span></div>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Designed for short personal errands, family commitments, or urgent non-medical time off. Up to 3 consecutive days may be taken at once with 24-hour manager notice.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col gap-3 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Sick Leave</h3>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-secondary tabular-nums">10 Days / Calendar Year</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-error-container text-on-error-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">medical_services</span></div>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Paid recovery time for illness or medical appointments. Notify your manager before 9:30 AM. A medical certificate is required for absences exceeding 3 consecutive workdays.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col gap-3 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Annual Leave</h3>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-secondary tabular-nums">20 Days / Calendar Year</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">flight_takeoff</span></div>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Accrued monthly (1.67 days/month) for vacations and extended rest. Up to 5 unused days carry forward into Q1 of the following year.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col gap-3 h-full">
+            <header class="flex items-center justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Maternity &amp; Paternity Leave</h3>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-secondary tabular-nums">16 Weeks / 4 Weeks Paid</p>
+              </div>
+              <div class="w-10 h-10 rounded bg-accent-container text-on-accent-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">family_restroom</span></div>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Primary caregivers receive 16 weeks of 100% paid maternity or adoption leave. Secondary caregivers receive 4 weeks of paid paternity leave within 6 months of birth.
+            </p>
+          </article>
+        </section>
+
+        <!-- Eligibility & Application Procedure -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Eligibility Information</h3>
+            <ul class="flex flex-col gap-3 text-body-md text-text-secondary">
+              <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-success mt-0.5">check_circle</span><span>Full-time employees are eligible for Annual, Sick, and Casual leave from their joining date (pro-rated in Year 1).</span></li>
+              <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-success mt-0.5">check_circle</span><span>Probationary staff (first 90 days) may use accrued Sick Leave and up to 2 Casual Leave days.</span></li>
+              <li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[18px] text-success mt-0.5">check_circle</span><span>Parental leave applies after 6 months of continuous full-time service.</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-surface border border-outline-subtle rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Application Procedure</h3>
+            <ol class="flex flex-col gap-3 text-body-md text-text-secondary">
+              <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">1</span><span>Check your remaining leave balance in the Employee Portal before scheduling.</span></li>
+              <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">2</span><span>Submit the leave request at least 48 hours prior for Annual Leave (or 14 days for trips &gt; 5 days).</span></li>
+              <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">3</span><span>Once your reporting manager approves, the days are automatically synced to team calendars.</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Leave FAQs -->
+        <section class="flex flex-col gap-4">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Leave Policy FAQs</h3>
+          <div class="flex flex-col gap-3">
+            <details class="group bg-surface border border-outline-subtle rounded-md shadow-sm">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Can I encash unused Annual Leave at year-end?</span>
+                <span class="material-symbols-outlined text-[20px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-2 border-t border-outline-subtle">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Unused Annual Leave is not encashed during active employment; up to 5 days carry forward to the next year.</p>
+              </div>
+            </details>
+            <details class="group bg-surface border border-outline-subtle rounded-md shadow-sm">
+              <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Do public holidays count against my Annual Leave?</span>
+                <span class="material-symbols-outlined text-[20px] text-text-secondary group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div class="px-5 pb-4 pt-2 border-t border-outline-subtle">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">No. Official company holidays falling within your approved vacation are excluded from your leave deduction.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileNav(open) {
+      document.getElementById('staff-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+  </script>
+
+
+</body></html>

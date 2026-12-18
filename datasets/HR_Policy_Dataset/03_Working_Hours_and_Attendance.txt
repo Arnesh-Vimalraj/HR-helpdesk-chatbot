@@ -1,0 +1,39 @@
+DOCUMENT ID: HR-WH-001
+TITLE: Working Hours and Attendance Policy
+CATEGORY: Working Hours and Attendance
+JURISDICTION: India
+DOCUMENT TYPE: Sample fictional-company policy
+STATUS: DEMONSTRATION DATA - NOT AN OFFICIAL OR LEGALLY VERIFIED POLICY
+VERSION: 1.0
+
+1. Purpose
+This policy provides a sample schedule and attendance process for a fictional office-based company.
+
+2. Standard schedule
+For demonstration, the standard office schedule is Monday to Friday, 9:00 AM to 6:00 PM, with a one-hour meal break. This is a sample schedule only. The employee's appointment letter, department roster and latest approved company calendar take precedence.
+Some departments may operate in shifts. Employees assigned to shifts must follow the roster issued by their manager.
+
+3. Weekly hours and breaks
+Employees should follow their approved work schedule and take breaks as communicated by their department. HR must verify that actual working hours, rest intervals, weekly holidays and overtime arrangements comply with the laws applicable to the establishment and employee category.
+
+4. Attendance recording
+Employees must record attendance using the company-approved attendance system. If the system is unavailable, the employee should inform their manager or HR and follow the manual attendance correction process.
+Employees must not record attendance on behalf of another person or share system credentials.
+
+5. Late arrival and early departure
+If an employee expects to arrive late or leave early, they should notify their manager as soon as reasonably possible and follow the attendance regularisation process. Any adjustment to pay or leave must follow the approved policy and applicable law.
+
+6. Absence reporting
+If an employee cannot attend work due to illness, emergency or another reason, they should inform their manager through the approved communication channel as early as possible. Leave must be requested and recorded under the applicable leave policy.
+
+7. Remote work
+Remote work is permitted only where the employee's role and manager allow it. Employees must obtain approval, remain reachable during agreed working hours and use secure devices and networks.
+
+8. Shift changes and schedule updates
+Managers should communicate roster changes in advance wherever practicable. Employees should contact their manager or HR if a published schedule conflicts with an approved accommodation or leave arrangement.
+
+9. Chatbot response rule
+The chatbot may answer general questions about the sample office schedule and attendance procedure. If a user asks for their own attendance record, shift assignment, salary impact or an exception, refer them to authorised HR or their manager.
+
+10. Disclaimer
+The hours above are illustrative values for a demo project. They are not a legal determination of permissible working hours. The actual employer must verify applicable Tamil Nadu and Indian requirements before adopting this policy.

@@ -1,0 +1,43 @@
+DOCUMENT ID: HR-PAY-001
+TITLE: Payroll and Overtime Policy
+CATEGORY: Payroll and Overtime
+JURISDICTION: India
+DOCUMENT TYPE: Sample fictional-company policy
+STATUS: DEMONSTRATION DATA - NOT AN OFFICIAL OR LEGALLY VERIFIED POLICY
+VERSION: 1.0
+
+1. Purpose
+This policy explains the sample company's payroll schedule, salary information, payslip access, deductions and overtime process.
+
+2. Payroll cycle and salary payment
+The payroll cycle runs from the first day to the last day of each calendar month. Salary is normally credited to the employee's registered bank account on the last working day of the month. If the scheduled payment date is a bank holiday, the company will communicate the revised payment date.
+Employees should keep their bank details and personal information up to date through the authorised HR channel. Employees must not share bank passwords, OTPs or full payment-card details with anyone claiming to be HR.
+
+3. Salary structure
+A sample salary structure may contain:
+- Basic salary: the basic component of compensation.
+- House Rent Allowance (HRA): an allowance that may be included in the salary structure.
+- Other allowances: components defined in the employee's offer letter or compensation statement.
+- Employer contributions and statutory benefits: where applicable under the relevant rules.
+- Deductions: applicable statutory deductions and authorised deductions.
+
+The actual salary components, amounts and tax treatment are determined by the employee's offer letter, payroll statement and applicable law. This sample document does not define a guaranteed salary percentage or tax exemption.
+
+4. Payslips
+Employees can obtain their monthly payslip from the company's authorised employee portal or HR/payroll team. A payslip may show earnings, deductions, net pay, payroll period and employer details. Employees should check the payslip and report a suspected error through the authorised payroll channel.
+
+5. Deductions and tax
+Deductions may include applicable tax withholding, employee contributions to statutory schemes and other deductions permitted by law and properly authorised. The company will calculate deductions based on applicable rules and the employee's relevant declarations and records. Employees should contact payroll or a qualified tax professional for individual tax questions.
+
+6. Overtime eligibility and approval
+Overtime must be approved in advance in writing by the employee's reporting manager, except where an emergency process is formally authorised. Employees should accurately record the date, start time, end time and work performed. Managers must verify submitted overtime records.
+Overtime eligibility, limits, payment rates and compensatory-off arrangements depend on the employee's role, establishment, applicable state and central laws, and the company's approved policy. Payroll must verify the applicable legal requirement before calculating or promising overtime payment. This sample dataset intentionally does not prescribe a universal overtime multiplier.
+
+7. Payroll queries
+For a missing salary credit, incorrect payslip entry or overtime query, employees should contact the authorised HR/payroll team and provide the payroll month and a short description. Employees should not upload bank statements, account passwords, OTPs or unnecessary sensitive financial information to the public chatbot.
+
+8. Chatbot response rule
+The chatbot may explain general payroll terms and the process described here. It must not reveal individual salary details, calculate a person's actual net salary, change bank details, promise a payment date outside the approved payroll calendar, or make a legal determination. If the answer depends on an individual's record or legal applicability, refer the employee to authorised HR/payroll staff.
+
+9. Disclaimer
+This is fictional demonstration content for software testing. It is not legal advice and must be reviewed and approved by the actual employer and qualified Indian employment/payroll professionals before operational use.
