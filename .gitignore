@@ -13,3 +13,7 @@ backend/__pycache__/
 *.pyc
 .pytest_cache/
 backend/tests/_tmp_runtime/
+.vercel
+
+.vercel
+.env*

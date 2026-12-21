@@ -1,0 +1,15 @@
+.git
+.pytest_cache
+node_modules
+dist
+stitch_ai_hr_help_desk
+datasets
+render.yaml
+backend/.env
+backend/*.db
+backend/*.sqlite*
+backend/uploads
+backend/vector_db
+backend/tests
+backend/__pycache__
+**/__pycache__
