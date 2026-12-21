@@ -23,6 +23,7 @@ interface UiChatMessage {
   text: string;
   timestamp: string;
   sources?: ChatSource[];
+  status?: 'success' | 'fallback' | 'ai_unavailable';
   feedback?: 'helpful' | 'not-helpful' | null;
 }
 
@@ -120,13 +121,18 @@ export default function AiChatbot() {
 
     try {
       const res = await api.askChatbot(trimmed, sessionId);
+      const isFailed = res.status === 'ai_unavailable';
+      if (isFailed) {
+        setErrorMsg(res.answer);
+      }
       const aiMsg: UiChatMessage = {
         id: `a-${res.chat_id}`,
         chatId: res.chat_id,
         sender: 'ai',
         text: res.answer,
         timestamp: 'Just now',
-        sources: res.sources,
+        sources: isFailed ? [] : res.sources,
+        status: res.status,
         feedback: null,
       };
       setMessages((prev) => [...prev, aiMsg]);
@@ -516,7 +522,9 @@ export default function AiChatbot() {
                           <p className="font-body text-body-md text-on-surface whitespace-pre-line">
                             {msg.text}
                           </p>
-                          {msg.sources && msg.sources.length > 0 && (
+                          {msg.status !== 'ai_unavailable' &&
+                            msg.sources &&
+                            msg.sources.length > 0 && (
                             <div className="pt-2 border-t border-outline-subtle flex flex-wrap items-center gap-2">
                               <span className="font-label text-label-md text-on-surface-subtle">
                                 Source:

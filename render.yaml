@@ -39,12 +39,14 @@ services:
         value: "480"
       - key: EMBEDDING_MODEL
         value: all-MiniLM-L6-v2
-      - key: OLLAMA_BASE_URL
-        sync: false # Set to your external self-hosted Ollama HTTPS endpoint
-      - key: OLLAMA_MODEL
-        value: qwen3.5:4b
-      - key: OLLAMA_TIMEOUT_SECONDS
-        value: "90"
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false # Set your Google Gemini API key securely in the Render Dashboard
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_TIMEOUT
+        value: "30"
       - key: CORS_ORIGINS
         sync: false # Set to your deployed Render frontend URL (e.g., https://hr-helpdesk-frontend.onrender.com)
       - key: DEFAULT_ADMIN_USERNAME

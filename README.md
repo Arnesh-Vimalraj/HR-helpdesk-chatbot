@@ -1,6 +1,6 @@
 # HR Help Desk & AI Chatbot (Full-Stack Project)
 
-AI-powered **HR Help Desk Chatbot** built with a preserved **React + TypeScript + Tailwind CSS** frontend and a modular **Python FastAPI** backend using **SQLite (SQLAlchemy)**, **ChromaDB**, **Sentence Transformers**, **PyMuPDF / python-docx**, and local **Ollama (`qwen3.5:4b`)**.
+AI-powered **HR Help Desk Chatbot** built with a preserved **React + TypeScript + Tailwind CSS** frontend and a modular **Python FastAPI** backend using **SQLite (SQLAlchemy)**, **ChromaDB**, **Sentence Transformers**, **PyMuPDF / pypdf / python-docx**, and the **Google Gemini API (`google-genai`)**.
 
 > **Scope Notice:** This is an **HR Information System**, not a full HR management system. Payroll and leave pages are informational only; no salary processing, bank transfers, attendance editing, leave approvals, or public complaint collection are implemented.
 
@@ -10,9 +10,10 @@ AI-powered **HR Help Desk Chatbot** built with a preserved **React + TypeScript 
 
 ```text
 ├── backend/
-│   ├── main.py                      # FastAPI entry point, CORS, lifespan DB init/seed
+│   ├── main.py                      # FastAPI entry point, CORS, lifespan DB init/seed, health checks
 │   ├── config.py                    # Environment configuration (pydantic-settings)
-│   ├── requirements.txt             # Python dependencies
+│   ├── requirements.txt             # Lightweight Python dependencies (Vercel-compatible)
+│   ├── requirements-local.txt       # Full local RAG stack (PyMuPDF, ChromaDB, Sentence Transformers, pytest)
 │   ├── .env.example                 # Template environment variables
 │   ├── database/
 │   │   ├── db.py                    # SQLite engine, session & pragma setup
@@ -27,15 +28,15 @@ AI-powered **HR Help Desk Chatbot** built with a preserved **React + TypeScript 
 │   │   ├── hr_information.py        # GET /api/hr-information & /api/hr-information/{slug}
 │   │   └── admin.py                 # Dashboard metrics, analytics, settings, password change
 │   ├── ai_engine/
-│   │   ├── ollama.py                # Local Ollama HTTP client (qwen3.5:4b)
-│   │   ├── embeddings.py            # Sentence Transformers embedding loader
-│   │   ├── prompts.py               # Grounded HR assistant system & RAG prompts
+│   │   ├── gemini.py                # Google Gen AI SDK client, retries, error handling & health check
+│   │   ├── embeddings.py            # Sentence Transformers embedding loader (with NumPy fallback)
+│   │   ├── prompts.py               # Grounded HR assistant system prompt & PII minimization
 │   │   └── rag.py                   # Retrieval-Augmented Generation + safe fallback
 │   ├── services/
 │   │   ├── auth_service.py          # bcrypt password hashing, JWT creation/revocation
-│   │   ├── pdf_reader.py            # PyMuPDF (PDF) & python-docx (DOCX) extraction
+│   │   ├── pdf_reader.py            # PyMuPDF / pypdf (PDF) & python-docx (DOCX) extraction
 │   │   ├── document_processor.py    # Overlapping chunker with page/document metadata
-│   │   └── vector_store.py          # ChromaDB persistent vector collection & search
+│   │   └── vector_store.py          # ChromaDB persistent vector collection (with NumPy JSON fallback)
 │   ├── uploads/                     # Uploaded HR documents (gitignored)
 │   ├── vector_db/                   # ChromaDB persistence directory (gitignored)
 │   └── tests/
@@ -49,6 +50,8 @@ AI-powered **HR Help Desk Chatbot** built with a preserved **React + TypeScript 
 │   ├── pages/staff/                 # 9 Staff Portal screens
 │   └── pages/admin/                 # 8 Admin Console screens
 ├── stitch_ai_hr_help_desk/          # Original Stitch HTML reference designs
+├── vercel.json                      # Vercel multi-service configuration (Vite frontend + FastAPI backend)
+├── render.yaml                      # Render Blueprint configuration (free static site + Python API)
 ├── vite.config.ts                   # Vite config + /api proxy to http://127.0.0.1:8000
 └── package.json
 ```
@@ -59,31 +62,39 @@ AI-powered **HR Help Desk Chatbot** built with a preserved **React + TypeScript 
 
 ### 1. Prerequisites
 
-- **Python 3.11+** (or Python 3.14 via `py`)
+- **Python 3.11+** (or Python 3.12 / 3.14 via `py`)
 - **Node.js 20+** and **npm**
-- **Ollama** installed and running locally with `qwen3.5:4b`:
-  ```powershell
-  ollama list
-  ```
-  (If `qwen3.5:4b` is missing: `ollama pull qwen3.5:4b`)
+- A **Google Gemini API key** from [Google AI Studio](https://aistudio.google.com/)
 
 ### 2. Configure Backend Environment Variables
 
-Copy `backend\.env.example` to `backend\.env` (if not already present) and update secrets:
+Copy `backend\.env.example` to `backend\.env` (if not already present) and add your key and secrets:
 
 ```powershell
 Copy-Item backend\.env.example backend\.env
 ```
 
-Default `backend\.env` values:
+Required backend environment variables in `backend\.env` (never commit `.env` or put `GEMINI_API_KEY` in `VITE_*` frontend env vars):
+- `AI_PROVIDER=gemini`
+- `GEMINI_API_KEY=<your-gemini-api-key>`
+- `GEMINI_MODEL=gemini-3.5-flash-lite`
+- `GEMINI_TIMEOUT=30`
 - `DATABASE_URL=sqlite:///./hr_help_desk.db`
-- `OLLAMA_BASE_URL=http://localhost:11434`
-- `OLLAMA_MODEL=qwen3.5:4b`
 - `EMBEDDING_MODEL=all-MiniLM-L6-v2`
+- `CHROMA_PERSIST_DIR=./vector_db`
+- `UPLOAD_DIR=./uploads`
 - `DEFAULT_ADMIN_EMAIL=sarah.jenkins@company.com`
 - `DEFAULT_ADMIN_PASSWORD=Admin@2026` *(change in production)*
 
 ### 3. Install Backend Dependencies
+
+For full local RAG (PyMuPDF, ChromaDB, Sentence Transformers, pytest) plus Gemini:
+
+```powershell
+py -m pip install -r backend\requirements-local.txt
+```
+
+Or for the lightweight cloud dependency set only:
 
 ```powershell
 py -m pip install -r backend\requirements.txt
@@ -99,6 +110,7 @@ py -m uvicorn main:app --reload
 - Backend API: `http://127.0.0.1:8000`
 - Interactive Swagger Docs: `http://127.0.0.1:8000/docs`
 - Health Check: `http://127.0.0.1:8000/api/health`
+- AI Service Health Check: `http://127.0.0.1:8000/api/health/ai`
 
 ### 5. Install & Start the React Frontend
 
@@ -126,11 +138,20 @@ py -m pytest backend\tests\test_backend.py -v
 
 ---
 
+## Cloud Deployment Notes
+
+- **Vercel (`vercel.json`):** Hosts both the Vite frontend (`/(.*)`) and FastAPI backend (`/api/(.*)`). Set `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT`, `AI_PROVIDER=gemini`, `JWT_SECRET_KEY`, `DEFAULT_ADMIN_EMAIL`, and `DEFAULT_ADMIN_PASSWORD` in **Vercel Project Settings → Environment Variables**. Note that Vercel Functions write SQLite/uploads to ephemeral `/tmp`, so uploaded documents and new chat records reset when serverless instances recycle.
+- **Render (`render.yaml`):** Configured as a free Python web service (`hr-helpdesk-api`) and free Static Site (`hr-helpdesk-frontend`). Set `GEMINI_API_KEY`, `CORS_ORIGINS`, `VITE_API_BASE_URL`, `DEFAULT_ADMIN_EMAIL`, and `DEFAULT_ADMIN_PASSWORD` in the Render Dashboard. For persistent SQLite/ChromaDB storage on Render, upgrade from `plan: free` (`/tmp` resets on spin-down) to a paid instance with a persistent disk or external database.
+
+---
+
 ## Troubleshooting
 
-- **Windows Application Control / Smart App Control blocks `.pyd` DLLs (`_mupdf`, `_util_cy`, `cygrpc`, `_C`, `_regex`)**:
-  If Windows blocks newly installed Python C-extensions (`ImportError: DLL load failed ... An Application Control policy has blocked this file`), allow Python's virtual environment / `site-packages` in Windows Security (App & browser control) or run the backend inside **WSL2 (Ubuntu)** or **Docker** where native Linux wheels execute without Windows App Control restrictions.
-- **Ollama Connection / Timeout**:
-  Ensure Ollama is running (`ollama serve`) and `qwen3.5:4b` is available (`curl http://localhost:11434/api/tags`). If Ollama is down, `/api/chat` returns a safe user-friendly message without exposing internal errors.
+- **Missing / Invalid Gemini API Key (`missing_api_key` / `invalid_api_key`)**:
+  Verify `GEMINI_API_KEY` is set in `backend/.env` (locally) or in your Vercel/Render Dashboard environment variables, then check `GET /api/health/ai`.
+- **Rate Limits / Quota (`rate_limited` / `quota_exceeded`)**:
+  `backend/ai_engine/gemini.py` automatically retries transient rate limits (`429`/`5xx`) with exponential backoff up to 3 attempts. If quota is exhausted, check your Google AI Studio quota/billing or try a lower-cost Flash-Lite model (`GEMINI_MODEL=gemini-3.1-flash-lite`).
+- **Windows Application Control blocks `.pyd` DLLs (`_mupdf`, `_C`)**:
+  `pdf_reader.py`, `embeddings.py`, and `vector_store.py` automatically fall back to pure-Python/NumPy alternatives when native C-extensions are blocked by Windows policy.
 - **Admin Login Returns 401**:
   Verify `DEFAULT_ADMIN_EMAIL` and `DEFAULT_ADMIN_PASSWORD` in `backend/.env` match the credentials entered on `/admin/login`.

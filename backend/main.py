@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import settings
+from ai_engine.gemini import check_gemini_health
 from database.db import SessionLocal, init_db
 from database.seed import ensure_runtime_dirs, seed_database
 from routes import admin, auth, chat, documents, faqs, feedback, hr_information
@@ -49,4 +50,16 @@ app.include_router(admin.router)
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "app": settings.APP_NAME, "model": settings.OLLAMA_MODEL}
+    ai_health = check_gemini_health(timeout_seconds=5.0)
+    return {
+        "status": "ok",
+        "app": settings.APP_NAME,
+        "provider": settings.AI_PROVIDER,
+        "model": settings.GEMINI_MODEL,
+        "ai_service": ai_health,
+    }
+
+
+@app.get("/api/health/ai")
+def ai_health_check():
+    return check_gemini_health(timeout_seconds=8.0)

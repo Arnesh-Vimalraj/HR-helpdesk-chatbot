@@ -144,7 +144,7 @@ export default function ChatbotAnalytics() {
               {data?.avg_response_time ?? '1.2s'}
             </p>
             <span className="font-label text-label-md text-success">
-              RAG + Ollama qwen3.5:4b
+              RAG + Google Gemini
             </span>
           </article>
         </section>

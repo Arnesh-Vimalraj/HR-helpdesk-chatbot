@@ -1,11 +1,14 @@
+import logging
 import re
 from typing import Dict, List
 from sqlalchemy.orm import Session
 
-from ai_engine.ollama import OllamaUnavailableError, generate_ollama_answer
+from ai_engine.gemini import GeminiServiceError, generate_gemini_answer
 from ai_engine.prompts import SYSTEM_PROMPT, build_rag_user_prompt
 from database.models import FAQ
 from services.vector_store import search_similar_chunks
+
+logger = logging.getLogger(__name__)
 
 
 MIN_VECTOR_SIMILARITY = 0.22
@@ -51,7 +54,7 @@ def _find_matching_faqs(question: str, db: Session, limit: int = 3) -> List[Dict
 
 
 def answer_hr_question(question: str, db: Session) -> Dict:
-    """Run full RAG retrieval + Ollama generation with jurisdiction awareness & citations."""
+    """Run full RAG retrieval + Gemini generation with jurisdiction awareness & citations."""
     chunks = search_similar_chunks(question, top_k=5)
     relevant_chunks = [c for c in chunks if c["similarity"] >= MIN_VECTOR_SIMILARITY]
     matching_faqs = _find_matching_faqs(question, db, limit=3)
@@ -119,17 +122,22 @@ def answer_hr_question(question: str, db: Session) -> Dict:
     user_prompt = build_rag_user_prompt(question=question, context_blocks=context_blob)
 
     try:
-        answer = generate_ollama_answer(SYSTEM_PROMPT, user_prompt)
+        answer = generate_gemini_answer(SYSTEM_PROMPT, user_prompt)
         return {
             "answer": answer,
             "sources": sources,
             "status": "success",
             "is_answered": True,
         }
-    except OllamaUnavailableError as exc:
+    except GeminiServiceError as exc:
+        logger.warning(
+            "RAG generation failed (error_code=%s); suppressing citations for failed answer.",
+            exc.error_code,
+        )
         return {
-            "answer": str(exc),
-            "sources": sources,
+            "answer": exc.user_message,
+            "sources": [],
             "status": "ai_unavailable",
+            "error_code": exc.error_code,
             "is_answered": False,
         }

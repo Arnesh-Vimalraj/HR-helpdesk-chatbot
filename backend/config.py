@@ -23,9 +23,10 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 480
 
-    OLLAMA_BASE_URL: str = "http://localhost:11434"
-    OLLAMA_MODEL: str = "qwen3.5:4b"
-    OLLAMA_TIMEOUT_SECONDS: int = 90
+    AI_PROVIDER: str = "gemini"
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_TIMEOUT: int = 30
 
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
     CHROMA_PERSIST_DIR: str = str(DEFAULT_RUNTIME_DIR / "vector_db")

@@ -148,6 +148,7 @@ export interface ChatResponse {
   answer: string;
   sources: ChatSource[];
   status: 'success' | 'fallback' | 'ai_unavailable';
+  error_code?: string | null;
 }
 
 export interface ChatHistoryItem {

@@ -163,7 +163,7 @@ export default function AdminDashboard() {
               {loading ? '—' : data?.total_questions ?? 0}
             </p>
             <span className="font-label text-label-md text-success">
-              Processed via RAG + Ollama
+              Processed via RAG + Gemini
             </span>
           </article>
 

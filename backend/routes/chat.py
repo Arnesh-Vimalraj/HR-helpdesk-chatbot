@@ -49,6 +49,7 @@ def ask_chatbot(
         "answer": result["answer"],
         "sources": sources,
         "status": result["status"],
+        "error_code": result.get("error_code"),
     }
 
 

@@ -199,7 +199,7 @@ def test_04_faq_crud_and_staff_read(client: TestClient):
     assert deleted.status_code == 200
 
 
-def test_05_pdf_and_docx_upload_embeddings_vector_store_and_rag_ollama(client: TestClient):
+def test_05_pdf_and_docx_upload_embeddings_vector_store_and_rag_gemini(client: TestClient):
     token = _login_admin(client)
     headers = {"Authorization": f"Bearer {token}"}
 
@@ -293,7 +293,7 @@ def test_05_pdf_and_docx_upload_embeddings_vector_store_and_rag_ollama(client: T
     )
     assert bad_file.status_code == 400
 
-    # 4. Ask Chatbot question grounded in PDF (real vector search + Ollama qwen3.5:4b)
+    # 4. Ask Chatbot question grounded in PDF (real vector search + Gemini API)
     session_id = "pytest-session-1"
     chat_res = client.post(
         "/api/chat",
@@ -305,13 +305,15 @@ def test_05_pdf_and_docx_upload_embeddings_vector_store_and_rag_ollama(client: T
     assert chat_res.status_code == 200
     body = chat_res.json()
     assert body["status"] in ("success", "ai_unavailable")
-    assert len(body["sources"]) >= 1
-    assert any(
-        s["document"] == "Leave_Policy_Test.pdf" and s["page"] == 1
-        for s in body["sources"]
-    )
     if body["status"] == "success":
+        assert len(body["sources"]) >= 1
+        assert any(
+            s["document"] == "Leave_Policy_Test.pdf" and s["page"] == 1
+            for s in body["sources"]
+        )
         assert "14" in body["answer"]
+    else:
+        assert body["sources"] == []
 
     # 4b. Replace PDF with updated version (18 casual leave days instead of 14) & verify NO old version chunks remain
     pdf_v2_bytes = _make_pdf_bytes(
@@ -347,7 +349,16 @@ def test_05_pdf_and_docx_upload_embeddings_vector_store_and_rag_ollama(client: T
     assert all("14 casual leave" not in c["text"] for c in after_replace_chunks)
     assert any("18 casual leave" in c["text"] for c in after_replace_chunks)
 
-    # 4c. Query unapproved Indian Government Reference -> verify jurisdiction metadata returned
+    # 4c. Query unapproved Indian Government Reference -> verify retrieval metadata & citation rules
+    posh_chunks = search_similar_chunks(
+        "What does the POSH Act say about Internal Complaints Committee?", top_k=5
+    )
+    assert any(
+        c["document_name"] == "India_POSH_Act_Reference.docx"
+        and c["jurisdiction"] == "India (Government Reference)"
+        and c["is_company_approved"] is False
+        for c in posh_chunks
+    )
     posh_res = client.post(
         "/api/chat",
         json={
@@ -357,12 +368,15 @@ def test_05_pdf_and_docx_upload_embeddings_vector_store_and_rag_ollama(client: T
     )
     assert posh_res.status_code == 200
     posh_body = posh_res.json()
-    assert any(
-        s["document"] == "India_POSH_Act_Reference.docx"
-        and s["jurisdiction"] == "India (Government Reference)"
-        and s["is_company_approved"] is False
-        for s in posh_body["sources"]
-    )
+    if posh_body["status"] == "success":
+        assert any(
+            s["document"] == "India_POSH_Act_Reference.docx"
+            and s["jurisdiction"] == "India (Government Reference)"
+            and s["is_company_approved"] is False
+            for s in posh_body["sources"]
+        )
+    else:
+        assert posh_body["sources"] == []
 
     # 5. Ask unknown question -> safe fallback without inventing policies
     unknown_res = client.post(
@@ -428,3 +442,130 @@ def test_06_hr_info_and_admin_dashboard_analytics_logout(client: TestClient):
     assert logout.status_code == 200
     after_logout = client.get("/api/auth/me", headers=headers)
     assert after_logout.status_code == 401
+
+
+def test_07_gemini_error_handling_retries_and_pii_minimization(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+):
+    from types import SimpleNamespace
+    from google.genai import errors as genai_errors
+    from ai_engine import gemini
+    from ai_engine.prompts import sanitize_question_for_llm
+
+    # 1. Verify PII redaction helper
+    masked = sanitize_question_for_llm(
+        "Email me at john.doe@example.com or call 9876543210 about working hours."
+    )
+    assert "john.doe@example.com" not in masked
+    assert "9876543210" not in masked
+    assert "working hours" in masked
+
+    # 2. Verify /api/health and /api/health/ai never leak GEMINI_API_KEY
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "secret-dummy-key-never-expose")
+    monkeypatch.setattr(gemini.time, "sleep", lambda _s: None)
+
+    class _FakeClient:
+        def __init__(self, handler):
+            self.models = SimpleNamespace(
+                generate_content=handler,
+                get=lambda model: SimpleNamespace(name=model),
+            )
+
+    monkeypatch.setattr(gemini, "_build_client", lambda timeout_seconds=None: _FakeClient(lambda **_k: None))
+    health = client.get("/api/health")
+    assert health.status_code == 200
+    assert health.json()["provider"] == "gemini"
+    assert health.json()["ai_service"]["status"] == "ok"
+    assert "secret-dummy-key-never-expose" not in health.text
+
+    # 3. Missing API key -> ai_unavailable, missing_api_key, no citations exposed
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "")
+    missing = client.post(
+        "/api/chat",
+        json={"question": "How many annual leave days do employees receive?"},
+    )
+    assert missing.status_code == 200
+    assert missing.json()["status"] == "ai_unavailable"
+    assert missing.json()["error_code"] == "missing_api_key"
+    assert missing.json()["sources"] == []
+
+    # 4. Invalid API key -> non-retryable 401/403 mapped cleanly
+    monkeypatch.setattr(settings, "GEMINI_API_KEY", "invalid-key")
+    attempts = {"invalid": 0}
+
+    def _invalid_key_handler(**_kwargs):
+        attempts["invalid"] += 1
+        raise genai_errors.APIError(
+            403, {"error": {"message": "API key not valid.", "status": "PERMISSION_DENIED"}}
+        )
+
+    monkeypatch.setattr(gemini, "_build_client", lambda timeout_seconds=None: _FakeClient(_invalid_key_handler))
+    invalid = client.post(
+        "/api/chat",
+        json={"question": "How many annual leave days do employees receive?"},
+    )
+    assert invalid.status_code == 200
+    assert invalid.json()["status"] == "ai_unavailable"
+    assert invalid.json()["error_code"] == "invalid_api_key"
+    assert invalid.json()["sources"] == []
+    assert attempts["invalid"] == 1
+
+    # 5. Transient 429 rate limit retries and succeeds on attempt 2
+    attempts["retry"] = 0
+
+    def _retry_then_succeed(**_kwargs):
+        attempts["retry"] += 1
+        if attempts["retry"] == 1:
+            raise genai_errors.APIError(
+                429, {"error": {"message": "Rate limit reached", "status": "RESOURCE_EXHAUSTED"}}
+            )
+        return SimpleNamespace(
+            prompt_feedback=None,
+            candidates=[SimpleNamespace(finish_reason="STOP")],
+            text="Full-time employees receive 20 annual leave days per HR FAQ (Leave Policy, Page 1).",
+        )
+
+    monkeypatch.setattr(gemini, "_build_client", lambda timeout_seconds=None: _FakeClient(_retry_then_succeed))
+    ok_res = client.post(
+        "/api/chat",
+        json={"question": "How many annual leave days do employees receive?"},
+    )
+    assert ok_res.status_code == 200
+    assert ok_res.json()["status"] == "success"
+    assert "20 annual leave" in ok_res.json()["answer"]
+    assert len(ok_res.json()["sources"]) >= 1
+    assert attempts["retry"] == 2
+
+    # 6. Exhausted 429 rate limit -> rate_limited & no citations
+    def _always_429(**_kwargs):
+        raise genai_errors.APIError(
+            429, {"error": {"message": "Too many requests per minute", "status": "RESOURCE_EXHAUSTED"}}
+        )
+
+    monkeypatch.setattr(gemini, "_build_client", lambda timeout_seconds=None: _FakeClient(_always_429))
+    limited = client.post(
+        "/api/chat",
+        json={"question": "How many annual leave days do employees receive?"},
+    )
+    assert limited.status_code == 200
+    assert limited.json()["status"] == "ai_unavailable"
+    assert limited.json()["error_code"] == "rate_limited"
+    assert limited.json()["sources"] == []
+
+    # 7. Blocked response -> blocked_response & no citations
+    def _blocked_handler(**_kwargs):
+        return SimpleNamespace(
+            prompt_feedback=SimpleNamespace(block_reason="SAFETY"),
+            candidates=[],
+            text="",
+        )
+
+    monkeypatch.setattr(gemini, "_build_client", lambda timeout_seconds=None: _FakeClient(_blocked_handler))
+    blocked = client.post(
+        "/api/chat",
+        json={"question": "How many annual leave days do employees receive?"},
+    )
+    assert blocked.status_code == 200
+    assert blocked.json()["status"] == "ai_unavailable"
+    assert blocked.json()["error_code"] == "blocked_response"
+    assert blocked.json()["sources"] == []

@@ -316,7 +316,7 @@ export default function AdminSettings() {
             <div className="p-3.5 rounded bg-background border border-outline-subtle">
               <span className="text-text-secondary block">Environment</span>
               <span className="text-on-surface font-semibold">
-                FastAPI + Ollama + ChromaDB
+                FastAPI + Gemini + ChromaDB
               </span>
             </div>
           </div>
