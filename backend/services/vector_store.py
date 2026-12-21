@@ -26,10 +26,39 @@ def _get_chroma_collection():
 
         settings.resolved_chroma_dir.mkdir(parents=True, exist_ok=True)
         client = chromadb.PersistentClient(path=str(settings.resolved_chroma_dir))
-        _chroma_collection = client.get_or_create_collection(
+        collection = client.get_or_create_collection(
             name=COLLECTION_NAME,
             metadata={"hnsw:space": "cosine"},
         )
+        legacy_path = settings.resolved_chroma_dir / "vectors.json"
+        if (collection.metadata or {}).get("hnsw:space") != "cosine" and (
+            collection.count() == 0 or legacy_path.exists()
+        ):
+            client.delete_collection(COLLECTION_NAME)
+            collection = client.get_or_create_collection(
+                name=COLLECTION_NAME,
+                metadata={"hnsw:space": "cosine"},
+            )
+        if collection.count() == 0 and legacy_path.exists():
+            try:
+                legacy_records = json.loads(legacy_path.read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                legacy_records = []
+            if isinstance(legacy_records, list) and legacy_records:
+                batch_size = 100
+                for start in range(0, len(legacy_records), batch_size):
+                    batch = legacy_records[start : start + batch_size]
+                    collection.upsert(
+                        ids=[r["id"] for r in batch],
+                        documents=[r["text"] for r in batch],
+                        metadatas=[r.get("metadata", {}) for r in batch],
+                        embeddings=[r["embedding"] for r in batch],
+                    )
+                logger.info(
+                    "Migrated %d existing vectors from vectors.json into ChromaDB.",
+                    len(legacy_records),
+                )
+        _chroma_collection = collection
         return _chroma_collection
     except (ImportError, OSError) as exc:
         logger.warning(

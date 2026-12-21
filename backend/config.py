@@ -1,9 +1,12 @@
+import os
 from pathlib import Path
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 BASE_DIR = Path(__file__).resolve().parent
+IS_VERCEL = bool(os.getenv("VERCEL"))
+DEFAULT_RUNTIME_DIR = Path("/tmp") if IS_VERCEL else BASE_DIR
 
 
 class Settings(BaseSettings):
@@ -14,8 +17,8 @@ class Settings(BaseSettings):
     )
 
     APP_NAME: str = "HR Help Desk API"
-    APP_ENV: str = "development"
-    DATABASE_URL: str = f"sqlite:///{(BASE_DIR / 'hr_help_desk.db').as_posix()}"
+    APP_ENV: str = "production" if IS_VERCEL else "development"
+    DATABASE_URL: str = f"sqlite:///{(DEFAULT_RUNTIME_DIR / 'hr_help_desk.db').as_posix()}"
     JWT_SECRET_KEY: str = "change-this-dev-secret-key-at-least-32-bytes-long"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 480
@@ -25,8 +28,8 @@ class Settings(BaseSettings):
     OLLAMA_TIMEOUT_SECONDS: int = 90
 
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
-    CHROMA_PERSIST_DIR: str = str(BASE_DIR / "vector_db")
-    UPLOAD_DIR: str = str(BASE_DIR / "uploads")
+    CHROMA_PERSIST_DIR: str = str(DEFAULT_RUNTIME_DIR / "vector_db")
+    UPLOAD_DIR: str = str(DEFAULT_RUNTIME_DIR / "uploads")
     MAX_UPLOAD_SIZE_MB: int = 25
 
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
@@ -39,24 +42,31 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> List[str]:
-        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        origins = [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        for env_key in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+            host = (os.getenv(env_key) or "").strip()
+            if host:
+                origin = host if host.startswith(("http://", "https://")) else f"https://{host}"
+                if origin not in origins:
+                    origins.append(origin)
+        return origins
 
     @property
     def resolved_database_url(self) -> str:
         if self.DATABASE_URL.startswith("sqlite:///./"):
             rel = self.DATABASE_URL.replace("sqlite:///./", "", 1)
-            return f"sqlite:///{(BASE_DIR / rel).as_posix()}"
+            return f"sqlite:///{(DEFAULT_RUNTIME_DIR / rel).as_posix()}"
         return self.DATABASE_URL
 
     @property
     def resolved_upload_dir(self) -> Path:
         p = Path(self.UPLOAD_DIR)
-        return p if p.is_absolute() else (BASE_DIR / p).resolve()
+        return p if p.is_absolute() else (DEFAULT_RUNTIME_DIR / p).resolve()
 
     @property
     def resolved_chroma_dir(self) -> Path:
         p = Path(self.CHROMA_PERSIST_DIR)
-        return p if p.is_absolute() else (BASE_DIR / p).resolve()
+        return p if p.is_absolute() else (DEFAULT_RUNTIME_DIR / p).resolve()
 
 
 settings = Settings()

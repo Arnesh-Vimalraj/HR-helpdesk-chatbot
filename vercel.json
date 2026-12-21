@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "hr-helpdesk-frontend": {
+      "root": ".",
+      "framework": "vite",
+      "buildCommand": "npm ci && npm run build"
+    },
+    "hr-helpdesk-api": {
+      "root": "backend",
+      "framework": "fastapi",
+      "entrypoint": "main:app"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "hr-helpdesk-api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "hr-helpdesk-frontend"
+      }
+    }
+  ]
+}
