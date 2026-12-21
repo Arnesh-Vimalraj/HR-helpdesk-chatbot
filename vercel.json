@@ -4,7 +4,13 @@
     "hr-helpdesk-frontend": {
       "root": ".",
       "framework": "vite",
-      "buildCommand": "npm ci && npm run build"
+      "buildCommand": "npm ci && npm run build",
+      "rewrites": [
+        {
+          "source": "/(.*)",
+          "destination": "/index.html"
+        }
+      ]
     },
     "hr-helpdesk-api": {
       "root": "backend",
